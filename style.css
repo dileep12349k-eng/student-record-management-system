@@ -6,58 +6,187 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f5f9;
-    padding: 20px;
+    background: #f2f5fa;
+    color: #333;
 }
 
+/* Header */
+header {
+    background: #17365d;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+/* Main Container */
 .container {
-    max-width: 900px;
-    margin: auto;
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* Form and Records Sections */
+.form-section,
+.records-section {
     background: white;
     padding: 25px;
+    margin-bottom: 25px;
     border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-h1 {
-    text-align: center;
-    color: #234a75;
+h2 {
+    color: #17365d;
     margin-bottom: 20px;
 }
 
-input {
-    padding: 10px;
-    margin: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+/* Form Layout */
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
 }
 
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    font-weight: bold;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #1769aa;
+    box-shadow: 0 0 4px rgba(23, 105, 170, 0.3);
+}
+
+/* Error Messages */
+.error {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 16px;
+}
+
+/* Buttons */
 button {
-    padding: 10px 15px;
-    background-color: #234a75;
+    background: #17365d;
     color: white;
     border: none;
-    border-radius: 5px;
+    padding: 12px 22px;
+    border-radius: 6px;
     cursor: pointer;
+    font-size: 15px;
 }
 
 button:hover {
-    background-color: #142e4c;
+    background: #24558a;
+}
+
+#studentForm button {
+    align-self: end;
+    height: 43px;
+}
+
+/* Search */
+#search {
+    max-width: 350px;
+    margin-bottom: 20px;
+}
+
+/* Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    margin-top: 20px;
     border-collapse: collapse;
-}
-
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: center;
+    min-width: 700px;
 }
 
 th {
-    background-color: #234a75;
+    background: #17365d;
     color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background: #f1f5fa;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #dc3545;
+    padding: 8px 15px;
+}
+
+.delete-btn:hover {
+    background: #a71d2a;
+}
+
+/* Empty Records */
+.no-records {
+    text-align: center;
+    color: #777;
+    padding: 15px;
+    display: none;
+}
+
+/* Footer */
+footer {
+    background: #17365d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .form-section,
+    .records-section {
+        padding: 18px;
+    }
 }
