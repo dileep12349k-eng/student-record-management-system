@@ -20,16 +20,16 @@ const usnPattern = /^1KS\d{2}[A-Z]{2}\d{3}$/;
 const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Load valid records from Local Storage
 let students = [];
 
+// Load and validate saved records
 try {
     const savedStudents = JSON.parse(
         localStorage.getItem("students")
     ) || [];
 
     if (Array.isArray(savedStudents)) {
-        const validStudents = savedStudents.filter(student =>
+        students = savedStudents.filter(student =>
             student &&
             typeof student.usn === "string" &&
             usnPattern.test(student.usn) &&
@@ -43,8 +43,11 @@ try {
             emailPattern.test(student.email.trim())
         );
 
-        students = validStudents.filter((student, index, array) =>
-            array.findIndex(item => item.usn === student.usn) === index
+        // Remove duplicate USNs
+        students = students.filter((student, index, array) =>
+            array.findIndex(item =>
+                item.usn === student.usn
+            ) === index
         );
     }
 } catch (error) {
@@ -67,12 +70,13 @@ function clearErrors() {
     emailError.textContent = "";
 }
 
-// Automatically convert USN to uppercase
+// Automatically uppercase USN
 usnInput.addEventListener("input", function () {
     this.value = this.value.toUpperCase();
     usnError.textContent = "";
 });
 
+// Clear errors while typing
 nameInput.addEventListener("input", () => {
     nameError.textContent = "";
 });
@@ -89,17 +93,16 @@ emailInput.addEventListener("input", () => {
     emailError.textContent = "";
 });
 
-// Validate all student details
+// Validate student details
 function validateStudent(usn, name, age, department, email) {
 
     clearErrors();
-
     let isValid = true;
 
     // USN validation
     if (!usnPattern.test(usn)) {
         usnError.textContent =
-            "Invalid USN! Correct format: 1KS25CS001";
+            "Invalid USN! Example: 1KS25CS001";
         isValid = false;
     } else if (students.some(student => student.usn === usn)) {
         usnError.textContent = "This USN already exists!";
@@ -109,7 +112,7 @@ function validateStudent(usn, name, age, department, email) {
     // Name validation
     if (!namePattern.test(name)) {
         nameError.textContent =
-            "Invalid name! Only letters and spaces are allowed.";
+            "Invalid name! Only letters and single spaces allowed.";
         isValid = false;
     }
 
@@ -119,17 +122,21 @@ function validateStudent(usn, name, age, department, email) {
     if (
         age.trim() === "" ||
         !Number.isSafeInteger(studentAge) ||
-        studentAge <= 0
+        studentAge <= 0 ||
+        studentAge > 120
     ) {
         ageError.textContent =
-            "Invalid age! Enter a positive whole number.";
+            "Invalid age! Enter a valid whole number between 1 and 120.";
         isValid = false;
     }
 
     // Department validation
-    if (department.trim() === "") {
+    if (
+        department.trim() === "" ||
+        !/^[A-Za-z ]+$/.test(department.trim())
+    ) {
         departmentError.textContent =
-            "Please enter department.";
+            "Invalid department! Enter letters only.";
         isValid = false;
     }
 
@@ -167,7 +174,6 @@ function displayStudents(records = students) {
         });
 
         const actionCell = document.createElement("td");
-
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
@@ -181,7 +187,6 @@ function displayStudents(records = students) {
         row.appendChild(actionCell);
 
         studentTable.appendChild(row);
-
     });
 }
 
@@ -192,16 +197,16 @@ studentForm.addEventListener("submit", function (event) {
 
     const usn = usnInput.value.trim().toUpperCase();
     const name = nameInput.value.trim();
-    const age = ageInput.value;
+    const age = ageInput.value.trim();
     const department = departmentInput.value.trim();
     const email = emailInput.value.trim();
 
-    // Stop here if any input is invalid
+    // Validate before adding
     if (!validateStudent(usn, name, age, department, email)) {
         return;
     }
 
-    // Only valid records reach this point
+    // Add only valid student
     const student = {
         usn: usn,
         name: name,
@@ -220,7 +225,6 @@ studentForm.addEventListener("submit", function (event) {
     studentForm.reset();
     clearErrors();
     searchInput.value = "";
-
 });
 
 // Delete student
@@ -234,11 +238,10 @@ function deleteStudent(usn) {
 
         saveStudents();
         displayStudents();
-
     }
 }
 
-// Search by USN or Name
+// Search student by USN or name
 searchInput.addEventListener("input", function () {
 
     const searchValue = this.value.toLowerCase();
@@ -249,7 +252,6 @@ searchInput.addEventListener("input", function () {
     );
 
     displayStudents(filteredStudents);
-
 });
 
 // Initial display
