@@ -1,10 +1,13 @@
-// Get HTML Elements
 const studentForm = document.getElementById("studentForm");
+
 const usnInput = document.getElementById("usn");
 const nameInput = document.getElementById("name");
 const ageInput = document.getElementById("age");
 const departmentInput = document.getElementById("department");
 const emailInput = document.getElementById("email");
+
+const studentTable = document.getElementById("studentTable");
+const searchInput = document.getElementById("search");
 
 const usnError = document.getElementById("usnError");
 const nameError = document.getElementById("nameError");
@@ -12,43 +15,50 @@ const ageError = document.getElementById("ageError");
 const departmentError = document.getElementById("departmentError");
 const emailError = document.getElementById("emailError");
 
-const studentTable = document.getElementById("studentTable");
-const searchInput = document.getElementById("search");
-const noRecords = document.getElementById("noRecords");
+// Validation patterns
+const usnPattern = /^1KS\d{2}[A-Z]{2}\d{3}$/;
+const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Load student records from Local Storage
+// Load valid records from Local Storage
 let students = [];
 
 try {
     const savedStudents = JSON.parse(
         localStorage.getItem("students")
-    );
+    ) || [];
 
-    students = Array.isArray(savedStudents) ? savedStudents : [];
+    if (Array.isArray(savedStudents)) {
+        const validStudents = savedStudents.filter(student =>
+            student &&
+            typeof student.usn === "string" &&
+            usnPattern.test(student.usn) &&
+            typeof student.name === "string" &&
+            namePattern.test(student.name.trim()) &&
+            Number.isSafeInteger(Number(student.age)) &&
+            Number(student.age) > 0 &&
+            typeof student.department === "string" &&
+            student.department.trim() !== "" &&
+            typeof student.email === "string" &&
+            emailPattern.test(student.email.trim())
+        );
+
+        students = validStudents.filter((student, index, array) =>
+            array.findIndex(item => item.usn === student.usn) === index
+        );
+    }
 } catch (error) {
     students = [];
 }
 
-// Validation Patterns
-// Format: 1KS + 2 digit year + 2 letters branch + 3 digits
-const usnPattern = /^1KS\d{2}[A-Z]{2}\d{3}$/;
+localStorage.setItem("students", JSON.stringify(students));
 
-const namePattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-// Convert USN to uppercase automatically
-usnInput.addEventListener("input", function () {
-    this.value = this.value.toUpperCase();
-    usnError.textContent = "";
-});
-
-// Save Records
+// Save records
 function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
-// Clear Error Messages
+// Clear errors
 function clearErrors() {
     usnError.textContent = "";
     nameError.textContent = "";
@@ -57,33 +67,105 @@ function clearErrors() {
     emailError.textContent = "";
 }
 
-// Display Student Records
+// Automatically convert USN to uppercase
+usnInput.addEventListener("input", function () {
+    this.value = this.value.toUpperCase();
+    usnError.textContent = "";
+});
+
+nameInput.addEventListener("input", () => {
+    nameError.textContent = "";
+});
+
+ageInput.addEventListener("input", () => {
+    ageError.textContent = "";
+});
+
+departmentInput.addEventListener("input", () => {
+    departmentError.textContent = "";
+});
+
+emailInput.addEventListener("input", () => {
+    emailError.textContent = "";
+});
+
+// Validate all student details
+function validateStudent(usn, name, age, department, email) {
+
+    clearErrors();
+
+    let isValid = true;
+
+    // USN validation
+    if (!usnPattern.test(usn)) {
+        usnError.textContent =
+            "Invalid USN! Correct format: 1KS25CS001";
+        isValid = false;
+    } else if (students.some(student => student.usn === usn)) {
+        usnError.textContent = "This USN already exists!";
+        isValid = false;
+    }
+
+    // Name validation
+    if (!namePattern.test(name)) {
+        nameError.textContent =
+            "Invalid name! Only letters and spaces are allowed.";
+        isValid = false;
+    }
+
+    // Age validation
+    const studentAge = Number(age);
+
+    if (
+        age.trim() === "" ||
+        !Number.isSafeInteger(studentAge) ||
+        studentAge <= 0
+    ) {
+        ageError.textContent =
+            "Invalid age! Enter a positive whole number.";
+        isValid = false;
+    }
+
+    // Department validation
+    if (department.trim() === "") {
+        departmentError.textContent =
+            "Please enter department.";
+        isValid = false;
+    }
+
+    // Email validation
+    if (!emailPattern.test(email)) {
+        emailError.textContent =
+            "Invalid email! Enter a valid email address.";
+        isValid = false;
+    }
+
+    return isValid;
+}
+
+// Display student records
 function displayStudents(records = students) {
 
     studentTable.innerHTML = "";
 
-    noRecords.style.display =
-        records.length === 0 ? "block" : "none";
-
-    records.forEach(function (student) {
+    records.forEach(student => {
 
         const row = document.createElement("tr");
 
-        const values = [
+        [
             student.usn,
             student.name,
             student.age,
             student.department,
             student.email
-        ];
+        ].forEach(value => {
 
-        values.forEach(function (value) {
             const cell = document.createElement("td");
             cell.textContent = value;
             row.appendChild(cell);
+
         });
 
-        // Delete Button
         const actionCell = document.createElement("td");
 
         const deleteButton = document.createElement("button");
@@ -91,7 +173,7 @@ function displayStudents(records = students) {
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
-        deleteButton.addEventListener("click", function () {
+        deleteButton.addEventListener("click", () => {
             deleteStudent(student.usn);
         });
 
@@ -99,97 +181,27 @@ function displayStudents(records = students) {
         row.appendChild(actionCell);
 
         studentTable.appendChild(row);
+
     });
 }
 
-// Validate Student Details
-function validateStudent(usn, name, age, department, email) {
-
-    let isValid = true;
-
-    clearErrors();
-
-    // USN Validation
-    if (!usnPattern.test(usn)) {
-
-        usnError.textContent =
-            "Invalid USN! Example: 1KS25CS001";
-
-        isValid = false;
-    }
-
-    // Name Validation
-    if (!namePattern.test(name)) {
-
-        nameError.textContent =
-            "Name must contain only letters and spaces!";
-
-        isValid = false;
-    }
-
-    // Age Validation
-    const studentAge = Number(age);
-
-    if (
-        age === "" ||
-        !Number.isSafeInteger(studentAge) ||
-        studentAge <= 0
-    ) {
-
-        ageError.textContent =
-            "Age must be a positive whole number!";
-
-        isValid = false;
-    }
-
-    // Department Validation
-    if (department.length === 0) {
-
-        departmentError.textContent =
-            "Please enter the department!";
-
-        isValid = false;
-    }
-
-    // Email Validation
-    if (!emailPattern.test(email)) {
-
-        emailError.textContent =
-            "Please enter a valid email address!";
-
-        isValid = false;
-    }
-
-    // Duplicate USN Validation
-    if (students.some(student => student.usn === usn)) {
-
-        usnError.textContent =
-            "This USN already exists!";
-
-        isValid = false;
-    }
-
-    return isValid;
-}
-
-// Add Student
+// Add student
 studentForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
-    // Get Input Values
     const usn = usnInput.value.trim().toUpperCase();
     const name = nameInput.value.trim();
     const age = ageInput.value;
     const department = departmentInput.value.trim();
     const email = emailInput.value.trim();
 
-    // Validate All Fields
+    // Stop here if any input is invalid
     if (!validateStudent(usn, name, age, department, email)) {
         return;
     }
 
-    // Create Student Object
+    // Only valid records reach this point
     const student = {
         usn: usn,
         name: name,
@@ -198,58 +210,47 @@ studentForm.addEventListener("submit", function (event) {
         email: email
     };
 
-    // Add Student to Array
     students.push(student);
 
-    // Save and Display
     saveStudents();
     displayStudents();
 
-    // Success Message
     alert("Student added successfully!");
 
-    // Reset Form
     studentForm.reset();
     clearErrors();
-
     searchInput.value = "";
+
 });
 
-// Delete Student
+// Delete student
 function deleteStudent(usn) {
 
-    const confirmation = confirm(
-        "Are you sure you want to delete this student?"
-    );
+    if (confirm("Are you sure you want to delete this student?")) {
 
-    if (confirmation) {
-
-        students = students.filter(function (student) {
-            return student.usn !== usn;
-        });
+        students = students.filter(student =>
+            student.usn !== usn
+        );
 
         saveStudents();
+        displayStudents();
 
-        // Refresh current search results
-        searchInput.dispatchEvent(new Event("input"));
     }
 }
 
-// Search Student by USN or Name
+// Search by USN or Name
 searchInput.addEventListener("input", function () {
 
-    const searchValue = this.value.trim().toLowerCase();
+    const searchValue = this.value.toLowerCase();
 
-    const filteredStudents = students.filter(function (student) {
-
-        return (
-            student.usn.toLowerCase().includes(searchValue) ||
-            student.name.toLowerCase().includes(searchValue)
-        );
-    });
+    const filteredStudents = students.filter(student =>
+        student.usn.toLowerCase().includes(searchValue) ||
+        student.name.toLowerCase().includes(searchValue)
+    );
 
     displayStudents(filteredStudents);
+
 });
 
-// Display Existing Records on Page Load
+// Initial display
 displayStudents();

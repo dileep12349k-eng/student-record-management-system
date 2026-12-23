@@ -6,112 +6,90 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f2f5fa;
-    color: #333;
+    background: #f4f6f9;
+    color: #222;
 }
 
-/* Header */
 header {
-    background: #17365d;
-    color: white;
     text-align: center;
-    padding: 28px 15px;
+    padding: 25px 10px;
+    background: #ffffff;
 }
 
 header h1 {
+    color: #183b63;
     margin-bottom: 10px;
-    font-size: 30px;
 }
 
-/* Main Container */
+header p {
+    color: #555;
+}
+
 .container {
-    width: 90%;
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 30px auto;
-}
-
-/* Form and Records Sections */
-.form-section,
-.records-section {
-    background: white;
     padding: 25px;
-    margin-bottom: 25px;
+    background: white;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 
 h2 {
-    color: #17365d;
-    margin-bottom: 20px;
+    margin: 15px 0;
+    color: #222;
 }
 
-/* Form Layout */
 #studentForm {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 7px;
 }
 
-label {
-    font-weight: bold;
-}
-
-/* Input Fields */
 input {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 15px;
+    outline: none;
 }
 
 input:focus {
-    outline: none;
-    border-color: #1769aa;
-    box-shadow: 0 0 4px rgba(23, 105, 170, 0.3);
+    border-color: #245b91;
 }
 
-/* Error Messages */
 .error {
-    color: #dc2626;
-    font-size: 13px;
-    font-weight: bold;
+    color: #d00000;
+    font-size: 12px;
+    margin-top: 5px;
     min-height: 16px;
 }
 
-/* Buttons */
 button {
-    background: #17365d;
+    background: #244f7d;
     color: white;
     border: none;
-    padding: 12px 22px;
+    padding: 12px 18px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 button:hover {
-    background: #24558a;
+    background: #173858;
 }
 
-#studentForm button {
-    align-self: end;
-    height: 43px;
-}
-
-/* Search */
 #search {
     max-width: 350px;
     margin-bottom: 20px;
 }
 
-/* Table */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -120,73 +98,52 @@ button:hover {
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 700px;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid #ddd;
 }
 
 th {
-    background: #17365d;
+    background: #183b63;
     color: white;
-    padding: 15px;
 }
 
-td {
-    padding: 14px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
+tr:nth-child(even) {
+    background: #f5f7fa;
 }
 
-tbody tr:hover {
-    background: #f1f5fa;
-}
-
-/* Delete Button */
 .delete-btn {
-    background: #dc3545;
-    padding: 8px 15px;
+    background: #b52b2b;
+    padding: 8px 12px;
 }
 
 .delete-btn:hover {
-    background: #a71d2a;
+    background: #851c1c;
 }
 
-/* Empty Records */
-.no-records {
-    text-align: center;
-    color: #777;
-    padding: 15px;
-    display: none;
-}
-
-/* Footer */
 footer {
-    background: #17365d;
-    color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 40px;
+    color: #555;
 }
 
-footer p {
-    margin: 5px;
+@media (max-width: 750px) {
+    #studentForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* Responsive Design */
-@media (max-width: 650px) {
-
+@media (max-width: 450px) {
     #studentForm {
         grid-template-columns: 1fr;
     }
 
     .container {
-        width: 95%;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    .form-section,
-    .records-section {
-        padding: 18px;
+        margin: 15px;
+        padding: 15px;
     }
 }
