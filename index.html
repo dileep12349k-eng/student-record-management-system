@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Record Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <header>
@@ -15,21 +13,43 @@
         <p>Manage Student Information Easily</p>
     </header>
 
-    <div class="container">
+    <main class="container">
 
         <h2>Add Student Details</h2>
 
-        <form id="studentForm">
+        <form id="studentForm" novalidate>
 
-            <input type="text" id="usn" placeholder="Enter Student USN" required>
+            <div class="form-group">
+                <input type="text" id="usn"
+                    placeholder="Enter Student USN"
+                    maxlength="10">
+                <small id="usnError" class="error"></small>
+            </div>
 
-            <input type="text" id="name" placeholder="Enter Student Name" required>
+            <div class="form-group">
+                <input type="text" id="name"
+                    placeholder="Enter Student Name">
+                <small id="nameError" class="error"></small>
+            </div>
 
-            <input type="number" id="age" placeholder="Enter Student Age" required>
+            <div class="form-group">
+                <input type="number" id="age"
+                    placeholder="Enter Student Age"
+                    min="1" step="1">
+                <small id="ageError" class="error"></small>
+            </div>
 
-            <input type="text" id="department" placeholder="Enter Department" required>
+            <div class="form-group">
+                <input type="text" id="department"
+                    placeholder="Enter Department">
+                <small id="departmentError" class="error"></small>
+            </div>
 
-            <input type="email" id="email" placeholder="Enter Email" required>
+            <div class="form-group">
+                <input type="text" id="email"
+                    placeholder="Enter Email">
+                <small id="emailError" class="error"></small>
+            </div>
 
             <button type="submit">Add Student</button>
 
@@ -37,25 +57,28 @@
 
         <h2>Student Records</h2>
 
-        <input type="text" id="search" placeholder="Search Student by USN or Name">
+        <input type="text" id="search"
+            placeholder="Search Student by USN or Name">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>USN</th>
-                    <th>Name</th>
-                    <th>Age</th>
-                    <th>Department</th>
-                    <th>Email</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>USN</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-            <tbody id="studentList">
-            </tbody>
-        </table>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
 
-    </div>
+    </main>
+
     <footer>
         <p>Student Record Management System</p>
         <p>Developed by Team of 4 Members</p>
@@ -64,5 +87,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>

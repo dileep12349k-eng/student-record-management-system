@@ -6,58 +6,144 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f5f9;
-    padding: 20px;
+    background: #f4f6f9;
+    color: #222;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+    background: #ffffff;
+}
+
+header h1 {
+    color: #183b63;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #555;
 }
 
 .container {
-    max-width: 900px;
-    margin: auto;
-    background: white;
+    max-width: 1100px;
+    margin: 30px auto;
     padding: 25px;
+    background: white;
     border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 
-h1 {
-    text-align: center;
-    color: #234a75;
-    margin-bottom: 20px;
+h2 {
+    margin: 15px 0;
+    color: #222;
+}
+
+#studentForm {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
 }
 
 input {
-    padding: 10px;
-    margin: 5px;
+    width: 100%;
+    padding: 12px;
     border: 1px solid #ccc;
-    border-radius: 5px;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #245b91;
+}
+
+.error {
+    color: #d00000;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
 }
 
 button {
-    padding: 10px 15px;
-    background-color: #234a75;
+    background: #244f7d;
     color: white;
     border: none;
-    border-radius: 5px;
+    padding: 12px 18px;
+    border-radius: 6px;
     cursor: pointer;
+    font-size: 14px;
 }
 
 button:hover {
-    background-color: #142e4c;
+    background: #173858;
+}
+
+#search {
+    max-width: 350px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    margin-top: 20px;
     border-collapse: collapse;
+    margin-top: 10px;
 }
 
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 12px;
+th, td {
+    padding: 14px 10px;
     text-align: center;
+    border: 1px solid #ddd;
 }
 
 th {
-    background-color: #234a75;
+    background: #183b63;
     color: white;
+}
+
+tr:nth-child(even) {
+    background: #f5f7fa;
+}
+
+.delete-btn {
+    background: #b52b2b;
+    padding: 8px 12px;
+}
+
+.delete-btn:hover {
+    background: #851c1c;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+}
+
+@media (max-width: 750px) {
+    #studentForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 15px;
+    }
 }
