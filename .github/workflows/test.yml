@@ -1,0 +1,19 @@
+name: Member 4 Tests
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ member4-testing-review ]
+
+jobs:
+  verify-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required project files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          test -f TESTING_REPORT.md
